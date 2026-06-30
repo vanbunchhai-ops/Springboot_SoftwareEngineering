@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="100%" stop-color="#0f1c2e"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d78c"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#sky)"/>
+  <!-- reflection water line -->
+  <path d="M4 50 Q32 47 60 50" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+  <!-- main platform -->
+  <rect x="6" y="46" width="52" height="4" rx="1" fill="#b38c1f" opacity="0.8"/>
+  <!-- outer galleries -->
+  <path d="M8 46V36h48v10" stroke="url(#gold)" stroke-width="1.2" fill="none"/>
+  <!-- left tower -->
+  <path d="M10 36V28l3-10 3 10v8" stroke="#d4af37" stroke-width="1.3" fill="rgba(212,175,55,0.15)" stroke-linejoin="round"/>
+  <!-- right tower -->
+  <path d="M48 36V28l3-10 3 10v8" stroke="#d4af37" stroke-width="1.3" fill="rgba(212,175,55,0.15)" stroke-linejoin="round"/>
+  <!-- left-mid tower -->
+  <path d="M20 36V26l2.5-8 2.5 8v10" stroke="#f0d78c" stroke-width="1.2" fill="rgba(240,215,140,0.1)" stroke-linejoin="round"/>
+  <!-- right-mid tower -->
+  <path d="M37 36V26l2.5-8 2.5 8v10" stroke="#f0d78c" stroke-width="1.2" fill="rgba(240,215,140,0.1)" stroke-linejoin="round"/>
+  <!-- central tower (tallest) -->
+  <path d="M27 46V22l5-14 5 14v24" stroke="url(#gold)" stroke-width="1.5" fill="rgba(212,175,55,0.2)" stroke-linejoin="round"/>
+  <!-- central spire detail -->
+  <circle cx="32" cy="10" r="2" fill="#f0d78c"/>
+  <path d="M32 12v4" stroke="#d4af37" stroke-width="1"/>
+  <!-- steps -->
+  <path d="M14 46h36M16 44h32M18 42h28" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/>
+</svg>

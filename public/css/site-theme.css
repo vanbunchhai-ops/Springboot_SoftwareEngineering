@@ -1,0 +1,335 @@
+/* ═══════════════════════════════════════════════════════════
+   Public Site — Light / Dark Theme (synced with admin)
+   ═══════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+    --site-bg: #f8fafc;
+    --site-text: #0f1c2e;
+    --site-text-muted: #5c6b7a;
+    --site-card-bg: #ffffff;
+    --site-border: #e8eef4;
+    --site-input-bg: #ffffff;
+    --site-input-border: #c5d4e0;
+    --site-section-alt: linear-gradient(180deg, #fff 0%, #f4f8fb 100%);
+    --site-dropdown-bg: #ffffff;
+    --text-accent-blue: #032ea1;
+    --text-accent-green: #0d5c3d;
+    --text-accent-red: #c8102e;
+    --text-accent-teal: #0f766e;
+    --text-accent-gold: #b38c1f;
+    --text-success: #16a34a;
+    --text-warning: #ca8a04;
+    --text-danger: #c8102e;
+    --text-info: #0284c7;
+    --text-link: #032ea1;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --site-bg: #0c1522;
+    --site-text: #ffffff;
+    --site-text-muted: rgba(255, 255, 255, 0.75);
+    --site-card-bg: #152232;
+    --site-border: #243447;
+    --site-input-bg: #0f1a28;
+    --site-input-border: #2d4158;
+    --site-section-alt: linear-gradient(180deg, #0f1a28 0%, #0c1522 100%);
+    --site-dropdown-bg: #152232;
+    --text-accent-blue: #60a5fa;
+    --text-accent-green: #4ade80;
+    --text-accent-red: #f87171;
+    --text-accent-teal: #2dd4bf;
+    --text-accent-gold: #f0d78c;
+    --text-success: #4ade80;
+    --text-warning: #fbbf24;
+    --text-danger: #f87171;
+    --text-info: #38bdf8;
+    --text-link: #7dd3fc;
+}
+
+body {
+    background: var(--site-bg);
+    color: var(--site-text);
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+/* ── Bootstrap text utilities ── */
+[data-theme="dark"] .text-muted { color: var(--site-text-muted) !important; }
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .text-body,
+[data-theme="dark"] .text-black { color: var(--site-text) !important; }
+[data-theme="dark"] .text-success { color: var(--text-success) !important; }
+[data-theme="dark"] .text-warning { color: var(--text-warning) !important; }
+[data-theme="dark"] .text-danger  { color: var(--text-danger) !important; }
+[data-theme="dark"] .text-info    { color: var(--text-info) !important; }
+[data-theme="dark"] .text-primary { color: var(--text-accent-blue) !important; }
+[data-theme="dark"] .text-secondary { color: var(--site-text-muted) !important; }
+
+/* ── Typography ── */
+[data-theme="dark"] h1, [data-theme="dark"] h2, [data-theme="dark"] h3,
+[data-theme="dark"] h4, [data-theme="dark"] h5, [data-theme="dark"] h6,
+[data-theme="dark"] .card-title, [data-theme="dark"] .fw-bold,
+[data-theme="dark"] .fw-semibold, [data-theme="dark"] strong,
+[data-theme="dark"] p, [data-theme="dark"] li, [data-theme="dark"] td,
+[data-theme="dark"] th, [data-theme="dark"] label {
+    color: inherit;
+}
+
+[data-theme="dark"] .section-heading,
+[data-theme="dark"] .section-title { color: #ffffff; }
+
+[data-theme="dark"] .section-sub { color: var(--site-text-muted); }
+
+[data-theme="dark"] .section-eyebrow { color: var(--text-accent-gold); }
+
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.navbar-brand):not(.dropdown-item):not(.home-region-chip):not(.view-all-link) {
+    color: var(--text-link);
+}
+
+[data-theme="dark"] .view-all-link { color: var(--text-accent-blue); }
+[data-theme="dark"] .view-all-link:hover { color: var(--text-accent-gold); }
+
+/* ── Cards & surfaces ── */
+[data-theme="dark"] .beautiful-card,
+[data-theme="dark"] .dest-card,
+[data-theme="dark"] .tour-card,
+[data-theme="dark"] .event-card,
+[data-theme="dark"] .exp-card,
+[data-theme="dark"] .review-card,
+[data-theme="dark"] .home-stat,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .booking-widget,
+[data-theme="dark"] .card,
+[data-theme="dark"] .card-tourism {
+    background: var(--site-card-bg) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .home-regions {
+    background: var(--site-card-bg);
+    border-color: var(--site-border);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .home-section--alt {
+    background: var(--site-section-alt);
+    border-color: var(--site-border);
+}
+
+[data-theme="dark"] .hero::after {
+    background: linear-gradient(to top, var(--site-bg), transparent);
+}
+
+[data-theme="dark"] .home-stat .number,
+[data-theme="dark"] .stat-card .number,
+[data-theme="dark"] .tour-card-price { color: #ffffff; }
+
+[data-theme="dark"] .home-stat .label,
+[data-theme="dark"] .stat-card .label { color: var(--site-text-muted); }
+
+/* Region chips — white labels */
+[data-theme="dark"] .home-region-chip,
+[data-theme="dark"] .home-region-chip--siem,
+[data-theme="dark"] .home-region-chip--phnom,
+[data-theme="dark"] .home-region-chip--coast,
+[data-theme="dark"] .home-region-chip--east {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .home-region-chip--siem  { background: linear-gradient(135deg, rgba(96,165,250,0.14), rgba(212,175,55,0.1)); border-color: rgba(212,175,55,0.3); }
+[data-theme="dark"] .home-region-chip--phnom { background: linear-gradient(135deg, rgba(248,113,113,0.14), rgba(96,165,250,0.08)); border-color: rgba(248,113,113,0.25); }
+[data-theme="dark"] .home-region-chip--coast { background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(45,212,191,0.1)); border-color: rgba(56,189,248,0.3); }
+[data-theme="dark"] .home-region-chip--east  { background: linear-gradient(135deg, rgba(74,222,128,0.14), rgba(251,146,60,0.08)); border-color: rgba(74,222,128,0.25); }
+
+/* Hero float cards stay light boxes */
+[data-theme="dark"] .hero-float-card .fw-bold.text-dark { color: #0f1c2e !important; }
+
+/* ── Forms ── */
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select {
+    background: var(--site-input-bg);
+    border-color: var(--site-input-border);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .form-control:focus,
+[data-theme="dark"] .form-select:focus {
+    background: var(--site-input-bg);
+    border-color: var(--text-accent-blue);
+    color: var(--site-text);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.15);
+}
+
+[data-theme="dark"] .form-control::placeholder { color: rgba(255, 255, 255, 0.4); }
+[data-theme="dark"] .form-label { color: #ffffff; }
+[data-theme="dark"] .form-control:disabled { background: #0f1a28; color: var(--site-text-muted); }
+
+/* ── Tables ── */
+[data-theme="dark"] .table { color: var(--site-text); --bs-table-bg: transparent; --bs-table-hover-bg: #1a2a3d; }
+[data-theme="dark"] .table td, [data-theme="dark"] .table th { border-color: var(--site-border); }
+
+/* ── Dropdowns ── */
+[data-theme="dark"] .dropdown-menu {
+    background: var(--site-dropdown-bg);
+    border-color: var(--site-border);
+}
+
+[data-theme="dark"] .dropdown-item { color: var(--site-text); }
+[data-theme="dark"] .dropdown-item:hover,
+[data-theme="dark"] .dropdown-item:focus { background: #1a2a3d; color: #ffffff; }
+[data-theme="dark"] .dropdown-divider { border-color: var(--site-border); }
+
+/* ── Badges ── */
+[data-theme="dark"] .badge.bg-light,
+[data-theme="dark"] .badge.bg-light.text-dark {
+    background-color: #2d4158 !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .badge.text-dark { color: #ffffff !important; }
+
+/* ── Alerts ── */
+[data-theme="dark"] .alert-light {
+    background: var(--site-card-bg) !important;
+    border-color: var(--site-border) !important;
+    color: var(--site-text) !important;
+}
+
+[data-theme="dark"] .alert-success,
+[data-theme="dark"] .alert-danger {
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .btn-close { filter: invert(1); }
+
+/* ── Misc components ── */
+[data-theme="dark"] .highlight-box {
+    background: linear-gradient(135deg, rgba(212,175,55,0.1), var(--site-card-bg));
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .detail-section { border-color: var(--site-border); }
+
+[data-theme="dark"] .booking-widget .price { color: #ffffff; }
+[data-theme="dark"] .booking-widget .price small { color: var(--site-text-muted); }
+
+[data-theme="dark"] .dest-card-badge {
+    background: rgba(21, 34, 50, 0.92);
+    color: var(--text-accent-green);
+}
+
+[data-theme="dark"] .tour-card-duration { color: var(--text-accent-blue); }
+
+[data-theme="dark"] .page-link {
+    background: var(--site-card-bg);
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .page-item.active .page-link {
+    background: #032ea1;
+    border-color: #032ea1;
+    color: #fff;
+}
+
+[data-theme="dark"] .btn-outline-secondary {
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .btn-outline-secondary:hover {
+    background: #1a2a3d;
+    color: #ffffff;
+}
+
+[data-theme="dark"] .list-group-item {
+    background: var(--site-card-bg);
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .modal-content {
+    background: var(--site-card-bg);
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .modal-header,
+[data-theme="dark"] .modal-footer { border-color: var(--site-border); }
+
+/* ── Discover Cambodia mega menu ── */
+[data-theme="dark"] .tourism-mega-menu {
+    background: var(--site-card-bg);
+    border-color: rgba(212, 175, 55, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .mega-body {
+    background: var(--site-card-bg);
+    color: var(--site-text);
+}
+
+[data-theme="dark"] .mega-section-label { color: var(--text-accent-gold); }
+
+[data-theme="dark"] .mega-region strong { color: #ffffff; }
+[data-theme="dark"] .mega-region small { color: var(--site-text-muted); }
+[data-theme="dark"] .mega-region:hover { background: rgba(255, 255, 255, 0.05); }
+
+[data-theme="dark"] .mega-highlight {
+    color: #ffffff;
+}
+
+[data-theme="dark"] .mega-highlight:hover {
+    background: rgba(96, 165, 250, 0.1);
+    color: var(--text-link);
+}
+
+[data-theme="dark"] .mega-highlight i { color: var(--text-accent-gold); }
+
+[data-theme="dark"] .mega-footer-links {
+    border-color: var(--site-border);
+}
+
+[data-theme="dark"] .mega-footer-links a {
+    background: rgba(96, 165, 250, 0.12);
+    color: var(--text-link);
+}
+
+[data-theme="dark"] .mega-footer-links a:hover {
+    background: linear-gradient(135deg, #d4af37, #b38c1f);
+    color: #0f1c2e;
+}
+
+/* ── Navbar categorized mega menus ── */
+[data-theme="dark"] .navbar .dropdown-menu.tourism-mega-menu {
+    background: var(--site-card-bg);
+    border-color: rgba(212, 175, 55, 0.25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .nav-cat-block { border-color: var(--site-border); }
+[data-theme="dark"] .nav-cat-header strong { color: #ffffff; }
+[data-theme="dark"] .nav-cat-header small { color: var(--site-text-muted); }
+[data-theme="dark"] .nav-cat-header--link:hover { background: rgba(255, 255, 255, 0.05); }
+[data-theme="dark"] .nav-cat-chevron { color: var(--site-text-muted); }
+
+[data-theme="dark"] .nav-cat-link {
+    background: rgba(96, 165, 250, 0.1);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .nav-cat-link span { color: var(--site-text-muted); }
+
+[data-theme="dark"] .nav-cat-link:hover {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--text-accent-gold);
+}
+
+[data-theme="dark"] .destination-filter .form-select {
+    background: var(--site-card-bg);
+    border-color: var(--site-border);
+    color: var(--site-text);
+}
