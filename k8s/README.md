@@ -1,12 +1,25 @@
 # Kubernetes on Docker Desktop
 
-## 1. Enable Kubernetes in Docker Desktop
+## 1. Create Kubernetes cluster (Docker Desktop 4.51+)
+
+> **Your error** (`connection refused localhost:8080`) means the cluster was **never created**.
 
 1. Open **Docker Desktop**
-2. **Settings → Kubernetes**
-3. Check **Enable Kubernetes**
-4. Click **Apply & Restart**
-5. Wait until Kubernetes shows **Running** (green)
+2. Click **Kubernetes** in the left sidebar (not Settings)
+3. Click **Create cluster**
+4. Choose **kind** → **1 node** → **Create**
+5. Wait until status shows **Running** (green, ~1–2 minutes)
+
+Or double-click **`setup-k8s-docker-desktop.bat`** — it waits for the cluster and tests `kubectl`.
+
+### Verify
+```powershell
+docker desktop kubernetes status
+# State should be: running
+
+kubectl config use-context docker-desktop
+kubectl get nodes
+```
 
 ## 2. Verify kubectl
 
