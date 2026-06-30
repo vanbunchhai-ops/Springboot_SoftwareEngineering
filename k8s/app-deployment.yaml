@@ -4,7 +4,7 @@ metadata:
   name: kingdom-api
   namespace: kingdom-of-wonder
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: kingdom-api
@@ -13,9 +13,22 @@ spec:
       labels:
         app: kingdom-api
     spec:
+      initContainers:
+        - name: wait-for-mysql
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - until nc -z kingdom-mysql 3306; do echo waiting for mysql; sleep 3; done
+        - name: wait-for-web
+          image: busybox:1.36
+          command:
+            - sh
+            - -c
+            - until wget -q -O /dev/null http://kingdom-web/; do echo waiting for web seed; sleep 5; done
       containers:
         - name: api
-          image: kingdom-of-wonder-api:1.0.0
+          image: kingdomofwonder-api:1.0.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
