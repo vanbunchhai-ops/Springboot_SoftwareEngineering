@@ -1,3 +1,7 @@
 target/
-.idea/
 *.iml
+
+# IntelliJ — keep shared config, ignore personal workspace
+.idea/workspace.xml
+.idea/usage.statistics.xml
+.idea/shelf/
