@@ -105,7 +105,7 @@
             <li><a href="{{ asset('docs/03-JIRA.md') }}" target="_blank">Jira (Atlassian)</a></li>
             <li><a href="{{ asset('docs/04-SPRING-BOOT-REST-API.md') }}" target="_blank">Spring Boot REST API</a></li>
         </ul>
-        <p class="small text-muted">Spring Boot source: <code>../cambodia_tourism/</code></p>
+        <p class="small text-muted">Spring Boot source: <code>api/</code> (inside this project)</p>
     </div>
 </div>
 @endsection

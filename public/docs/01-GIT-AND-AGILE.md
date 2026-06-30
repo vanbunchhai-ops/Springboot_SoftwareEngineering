@@ -2,7 +2,7 @@
 
 ## Project: Kingdom of Wonder (Cambodia Tourism API)
 
-This project was converted from the Laravel **Kingdom of Wonder** web app to a **Spring Boot REST API**.
+**Kingdom of Wonder** is one unified project: Laravel web (`app/`) + Spring Boot API (`api/`).
 
 ## Git Workflow
 

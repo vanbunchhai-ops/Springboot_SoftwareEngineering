@@ -21,27 +21,6 @@ services:
     networks:
       - kingdom-network
 
-  api:
-    build:
-      context: ../cambodia_tourism
-      dockerfile: Dockerfile
-    container_name: kingdom-api
-    restart: unless-stopped
-    depends_on:
-      mysql:
-        condition: service_healthy
-    ports:
-      - "${API_PORT:-8080}:8080"
-    environment:
-      SPRING_PROFILES_ACTIVE: docker
-      DB_HOST: mysql
-      DB_PORT: 3306
-      DB_DATABASE: ${DB_DATABASE:-cambodia_tourism}
-      DB_USERNAME: ${DB_USERNAME:-kingdom_user}
-      DB_PASSWORD: ${DB_PASSWORD:-kingdom_secret}
-    networks:
-      - kingdom-network
-
   web:
     build:
       context: .
@@ -51,8 +30,6 @@ services:
     depends_on:
       mysql:
         condition: service_healthy
-      api:
-        condition: service_started
     ports:
       - "${WEB_PORT:-8000}:80"
     environment:
@@ -73,11 +50,42 @@ services:
       TOURISM_API_URL: http://api:8080
       TOURISM_API_ENABLED: "true"
       RUN_SEEDER: ${RUN_SEEDER:-true}
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/ || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 90s
+    networks:
+      - kingdom-network
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: kingdom-api
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8081}:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-cambodia_tourism}
+      DB_USERNAME: ${DB_USERNAME:-kingdom_user}
+      DB_PASSWORD: ${DB_PASSWORD:-kingdom_secret}
+      APP_SEED_ENABLED: "false"
     networks:
       - kingdom-network
 
 volumes:
   mysql_data:
+    name: kingdom-of-wonder-mysql-data
 
 networks:
   kingdom-network:

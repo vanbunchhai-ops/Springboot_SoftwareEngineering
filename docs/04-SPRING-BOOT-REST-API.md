@@ -3,7 +3,7 @@
 ## Overview
 **Kingdom of Wonder** – Cambodia Tourism Management REST API
 
-Converted from Laravel (Kingdom of Wonder) to:
+Located in `api/` folder inside Kingdom of Wonder:
 - **Spring Boot 2.7** (Java 8+)
 - **MySQL 8**
 - **RESTful JSON API**
@@ -74,7 +74,7 @@ curl http://localhost:8080/api/tours
 
 ## Project structure
 ```
-src/main/java/com/kingdomofwonder/
+api/src/main/java/com/kingdomofwonder/
 ├── CambodiaTourismApplication.java
 ├── config/          # DataSeeder, CORS
 ├── controller/      # REST controllers
