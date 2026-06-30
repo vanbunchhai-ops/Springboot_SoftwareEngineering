@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\Route;
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/about', fn() => view('about'))->name('about');
+Route::get('/developer/api', [\App\Http\Controllers\ApiBridgeController::class, 'index'])->name('developer.api');
 Route::get('/travel-guide', fn() => view('travel-guide'))->name('travel.guide');
 Route::get('/contact', fn() => view('contact'))->name('contact');
 Route::post('/contact', [HomeController::class, 'submitContact'])->name('contact.submit'); // handled in HomeController stub

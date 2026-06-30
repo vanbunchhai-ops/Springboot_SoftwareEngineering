@@ -988,7 +988,15 @@
                 <div class="col-md-2 mb-4 small text-muted">
                     <p class="mb-1">&copy; {{ date('Y') }}</p>
                     <p class="mb-0">Thesis Platform</p>
-                    <p class="mb-0">Laravel + MySQL</p>
+                    <p class="mb-0">Laravel + Spring Boot + MySQL</p>
+                    <p class="mb-1 mt-2">
+                        @if($apiConnected ?? false)
+                            <span class="badge bg-success"><i class="bi bi-link-45deg"></i> API Live</span>
+                        @else
+                            <span class="badge bg-secondary">API Offline</span>
+                        @endif
+                    </p>
+                    <a href="{{ route('developer.api') }}" class="text-muted text-decoration-none small">API Bridge</a>
                 </div>
             </div>
         </div>

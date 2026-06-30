@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kingdom-mysql
+  namespace: kingdom-of-wonder
+spec:
+  selector:
+    app: kingdom-mysql
+  ports:
+    - port: 3306
+      targetPort: 3306
+  type: ClusterIP

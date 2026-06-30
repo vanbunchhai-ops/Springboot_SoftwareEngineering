@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kingdom-api-config
+  namespace: kingdom-of-wonder
+data:
+  SPRING_PROFILES_ACTIVE: docker
+  DB_HOST: kingdom-mysql
+  DB_PORT: "3306"
+  DB_DATABASE: cambodia_tourism
+  DB_USERNAME: kingdom_user
